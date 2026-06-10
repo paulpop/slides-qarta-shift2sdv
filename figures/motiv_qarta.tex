@@ -1,0 +1,55 @@
+\begin{tikzpicture}[
+  x=0.092cm,
+  y=0.72cm,
+  font=\scriptsize,
+  seg/.style={draw=qDarkGray, line width=0.35pt},
+  label/.style={anchor=east, align=right, text=qDarkGray}
+]
+\path[use as bounding box] (-14,-0.75) rectangle (112,3.25);
+
+\node[anchor=west, font=\bfseries\scriptsize, overlay] at (0,3.0)
+  {QARTA under cell-edge MEC QoS: quality loss 16\%, both chains meet deadlines};
+
+\node[label] at (-2,2.15) {$\lambda_{\mathrm{det}}$\\$92/100$ ms};
+\draw[seg, fill=qLightestBlue] (0,2.0) rectangle (9,2.35)
+  node[pos=.5] {$R_{\mathrm{cap}}$};
+\draw[seg, fill=qLightestGray] (9,2.0) rectangle (69,2.35)
+  node[pos=.5] {MEC comm. 60};
+\draw[seg, fill=qLightGreen!35] (69,2.0) rectangle (75,2.35)
+  node[pos=.5] {$R_{\mathrm{det}}$};
+\draw[seg, fill=qLightestBlue] (75,2.0) rectangle (92,2.35)
+  node[pos=.5] {$R_{\mathrm{ctrl}}$};
+\draw[qDarkGreen, thick] (100,1.85) -- (100,2.5)
+  node[midway, right, text=qDarkGreen] {$100$};
+
+\node[label] at (-2,0.95) {$\lambda_{\mathrm{ctx}}$\\$69.77/70$ ms};
+\draw[seg, fill=qLightestBlue] (0,0.8) rectangle (9,1.15)
+  node[pos=.5] {$R_{\mathrm{cap}}$};
+\draw[qDarkGray, line width=0.5pt] (9,0.8) -- (9,1.15);
+\node[above, text=qGray] at (11,1.12) {ATS 0.11};
+\draw[seg, fill=qLightestPurple] (9.11,0.8) rectangle (52.78,1.15)
+  node[pos=.5] {$R_{\mathrm{ctx}}$ on GPU};
+\draw[seg, fill=qLightestBlue] (52.78,0.8) rectangle (69.77,1.15)
+  node[pos=.5] {$R_{\mathrm{ctrl}}$};
+\draw[qDarkGreen, very thick] (70,0.65) -- (70,1.32)
+  node[midway, right, text=qDarkGreen] {$70$};
+\draw[qDarkGreen, thick, -Latex] (63,0.55) -- (69.77,0.55)
+  node[midway, below, text=qDarkGreen] {met};
+
+\node[draw=qDarkBlue, rounded corners=2pt, fill=qLightestBlue,
+      align=center, anchor=west] at (0,-0.25)
+  {$Q_{\mathrm{cam}}=5$ ms};
+\node[draw=qDarkPurple, rounded corners=2pt, fill=qLightestPurple,
+      align=center, anchor=west] at (27,-0.25)
+  {$Q_{\mathrm{gpu}}=3$ ms};
+\node[draw=qDarkBlue, rounded corners=2pt, fill=qLightestBlue,
+      align=center, anchor=west] at (54,-0.25)
+  {$Q_{\mathrm{ctrl}}=3$ ms};
+
+\draw[thin, qLightGray] (0,0.35) -- (100,0.35);
+\foreach \x in {0,50,70,100} {
+  \draw[thin, qLightGray] (\x,0.28) -- (\x,0.42);
+  \node[below, text=qGray] at (\x,0.28) {\x};
+}
+\node[anchor=west, text=qGray] at (103,0.35) {ms};
+\end{tikzpicture}

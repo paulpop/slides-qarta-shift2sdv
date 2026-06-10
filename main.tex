@@ -1,0 +1,240 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+
+\definecolor{qDarkRed}{HTML}{A50F15}
+\definecolor{qRed}{HTML}{DE2D26}
+\definecolor{qLightRed}{HTML}{FB6A4A}
+\definecolor{qDarkGreen}{HTML}{006D2C}
+\definecolor{qGreen}{HTML}{31A354}
+\definecolor{qLightGreen}{HTML}{74C476}
+\definecolor{qDarkBlue}{HTML}{08519C}
+\definecolor{qBlue}{HTML}{3182BD}
+\definecolor{qLightBlue}{HTML}{6BAED6}
+\definecolor{qLightestBlue}{HTML}{EFF3FF}
+\definecolor{qDarkPurple}{HTML}{54278F}
+\definecolor{qPurple}{HTML}{756BB1}
+\definecolor{qLightestPurple}{HTML}{F2F0F7}
+\definecolor{qDarkGray}{HTML}{252525}
+\definecolor{qGray}{HTML}{636363}
+\definecolor{qLightGray}{HTML}{969696}
+\definecolor{qLightestGray}{HTML}{F0F0F0}
+\definecolor{qYellow}{HTML}{FFFFBF}
+
+\newcommand{\veh}{\mathrm{veh}}
+\newcommand{\mec}{\mathrm{mec}}
+\newcommand{\cld}{\mathrm{cld}}
+\newcommand{\ats}{\mathrm{ats}}
+\newcommand{\eet}{\mathrm{e2e}}
+
+\setbeamercolor{title}{fg=qDarkBlue}
+\setbeamercolor{frametitle}{fg=qDarkBlue}
+\setbeamercolor{block title}{fg=white,bg=qDarkBlue}
+\setbeamercolor{block body}{fg=qDarkGray,bg=qLightestBlue}
+\setbeamercolor{itemize item}{fg=qDarkBlue}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+
+\title{Runtime Deployment Optimization for Real-Time AI Tasks in Software-Defined Vehicles}
+\subtitle{Vehicle, MEC, and cloud deployment under timing constraints}
+\author{Paul Pop et al.}
+\institute{Technical University of Denmark \and Harokopio University of Athens}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Background}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item SDVs run AI pipelines for perception, planning, diagnostics, and assistance.
+        \item Larger models improve quality, but need more compute.
+        \item MEC and cloud add compute capacity.
+        \item Offloading adds communication delay, reachability limits, and reconfiguration cost.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \vspace{-0.5em}
+      \centering
+      \resizebox{\linewidth}{!}{\input{figures/motiv_architecture}}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.7em}
+  \begin{block}{Question}
+    Which AI model, execution site, and on-board budget should be used after the off-board state changes?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Problem formulation}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Given}
+        \begin{itemize}
+          \item AI task graph
+          \item Candidate model variants
+          \item Vehicle, MEC, cloud nodes
+          \item Fixed TSN routes
+          \item Conservative off-board state
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Determine}
+        \begin{itemize}
+          \item AI mode per task
+          \item Execution site per task
+          \item On-board partition budgets
+          \item Changed deployment, if useful
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Such that}
+        \begin{itemize}
+          \item Local task deadlines hold
+          \item End-to-end chains hold
+          \item ATS delays hold
+          \item MEC/cloud capacity holds
+          \item Quality loss and costs are low
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Models}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \resizebox{0.96\linewidth}{!}{\input{figures/motiv_application_dag}}
+      \vspace{0.4em}
+
+      \begin{itemize}
+        \item DAG applications and end-to-end chains.
+        \item AI tasks: model variants and allowed sites.
+        \item Safety tasks remain on board.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \centering
+      \resizebox{0.88\linewidth}{!}{\input{figures/motiv_architecture}}
+      \vspace{0.4em}
+
+      \begin{itemize}
+        \item On-board partitions with reserved budgets.
+        \item TSN with fixed ATS streams.
+        \item MEC/cloud bounds from the QoS state.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Motivating example}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.68\textwidth}
+      \vspace{-0.8em}
+      \scalebox{0.72}{\input{figures/motiv_gbq}}
+
+      \vspace{0.2em}
+      \scalebox{0.72}{\input{figures/motiv_qarta}}
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      \begin{block}{Conclusion}
+        \begin{itemize}
+          \item Quality-first offloading can fail after a QoS change.
+          \item Timing analysis must use the current off-board state.
+          \item QARTA gives up some quality to keep both chains feasible.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Solutions}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{SOB}
+        Static on-board fallback. All offloadable tasks stay local.
+      \end{block}
+      \begin{block}{GBQ}
+        Greedy best quality. Lowest-loss mode per task, little joint timing reasoning.
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{QADRO}
+        Longer-budget stochastic search. Strong reference and offline planning method.
+      \end{block}
+      \begin{block}{QARTA}
+        Runtime repair heuristic. Same evaluator, focused local changes after QoS updates.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.6em}
+  \centering
+  \scalebox{0.60}{\input{figures/optim_flow}}
+\end{frame}
+
+\begin{frame}{Evaluation: feasibility and quality}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{generated/eval/fig_feasibility_by_tier.pdf}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{generated/eval/fig_quality_loss_penalized_bar.pdf}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.45em}
+  \begin{itemize}
+    \item GBQ often selects high-quality off-board modes that violate constraints.
+    \item QARTA is feasible in all comparison runs.
+    \item QADRO and QARTA give the best quality tradeoff after infeasible runs are charged to fallback.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evaluation: runtime}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{generated/eval/fig_runtime_by_tier.pdf}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{block}{Result}
+        \begin{itemize}
+          \item QADRO: seconds to minutes in the Python prototype.
+          \item QARTA: milliseconds to a few seconds.
+          \item Same feasibility evaluator, different runtime role.
+        \end{itemize}
+      \end{block}
+      \vspace{0.5em}
+      \begin{itemize}
+        \item QADRO for reference comparison and longer planning.
+        \item QARTA for online adaptation after QoS changes.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

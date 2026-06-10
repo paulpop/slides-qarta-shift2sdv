@@ -1,0 +1,32 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Latex,
+  box/.style={draw=qDarkGray, rounded corners=2pt, align=center,
+    minimum height=9mm, minimum width=25mm, inner sep=3pt},
+  input/.style={box, fill=qLightestBlue, draw=qDarkBlue},
+  state/.style={box, fill=qLightestGray, draw=qDarkGray},
+  search/.style={box, fill=qLightestPurple, draw=qDarkPurple},
+  eval/.style={box, fill=qLightGreen!35, draw=qDarkGreen},
+  score/.style={box, fill=qLightestGray, draw=qDarkGray},
+  outputbox/.style={box, fill=qYellow, draw=qDarkGray},
+  arrow/.style={->, thick, draw=qDarkGray}
+]
+
+\node[input] (model) {static model\\$\mathcal{A}$, platform, ATS};
+\node[state, below=8mm of model] (qos) {runtime state\\$\Theta$, current deployment};
+\node[search, right=18mm of $(model)!0.5!(qos)$] (optimizer) {optimizer\\QADRO or QARTA};
+\node[search, right=12mm of optimizer] (candidate) {candidate\\$z=(\sigma,Q)$};
+\node[eval, right=12mm of candidate] (analysis) {timing and\\resource analysis};
+\node[score, below=8mm of analysis] (score) {score and\\violations};
+\node[outputbox, right=12mm of analysis] (best) {selected feasible\\deployment};
+
+\draw[arrow] (model.east) -- (optimizer.north west);
+\draw[arrow] (qos.east) -- (optimizer.south west);
+\draw[arrow] (optimizer) -- (candidate);
+\draw[arrow] (candidate) -- (analysis);
+\draw[arrow] (analysis) -- (score);
+\draw[arrow] (score.west) -| (optimizer.south);
+\draw[arrow] (analysis) -- (best);
+\draw[arrow] (score.east) -| (best.south);
+
+\end{tikzpicture}

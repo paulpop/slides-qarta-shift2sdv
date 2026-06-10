@@ -1,0 +1,42 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  sw/.style={draw=qDarkGray, diamond, aspect=1.4, fill=qLightestGray,
+    inner sep=1pt, minimum width=10mm, align=center},
+  nodebox/.style={draw=qDarkBlue, rounded corners=2pt, fill=qLightestBlue,
+    minimum width=20mm, minimum height=7mm, align=center, very thick},
+  offboard/.style={draw=qDarkGreen, rounded corners=2pt, fill=qLightGreen!35,
+    minimum width=20mm, minimum height=7mm, align=center, very thick},
+  cloud/.style={draw=qDarkPurple, rounded corners=2pt, fill=qLightestPurple,
+    minimum width=20mm, minimum height=7mm, align=center, very thick},
+  link/.style={draw=qGray, thick},
+  offlink/.style={draw=qDarkGreen, thick, -Latex}
+]
+\node[sw] (ns1) at (0,1.2) {$NS_1$};
+\node[sw] (ns2) at (2.1,1.2) {$NS_2$};
+\node[sw] (ns3) at (2.1,-1.2) {$NS_3$};
+\node[sw] (ns4) at (0,-1.2) {$NS_4$};
+\node[sw] (ns5) at (1.05,0) {$NS_5$};
+
+\draw[link] (ns1) -- (ns2) -- (ns3) -- (ns4) -- (ns1);
+\draw[link] (ns5) -- (ns1);
+\draw[link] (ns5) -- (ns2);
+\draw[link] (ns5) -- (ns3);
+\draw[link] (ns5) -- (ns4);
+
+\node[nodebox, above=7mm of ns1] (cam) {camera\\ECU};
+\node[nodebox, above=7mm of ns2] (gpu) {on-board\\GPU};
+\node[nodebox, below=7mm of ns4] (ctrl) {control\\ECU};
+\node[draw=qDarkGray, rounded corners=2pt, fill=qLightestGray,
+      right=7mm of ns5, minimum width=14mm, minimum height=7mm,
+      align=center] (gw) {V2X\\gateway};
+\node[offboard, right=12mm of gw, yshift=7mm] (mec) {MEC\\node};
+\node[cloud, right=12mm of gw, yshift=-7mm] (cloud) {cloud\\node};
+
+\draw[link] (cam) -- (ns1);
+\draw[link] (gpu) -- (ns2);
+\draw[link] (ctrl) -- (ns4);
+\draw[link] (ns5) -- (gw);
+\draw[offlink] (gw) -- node[above] {$\Theta_{\mathrm{MEC}}$} (mec);
+\draw[offlink, draw=qDarkPurple] (gw) -- node[below] {$\Theta_{\mathrm{cloud}}$} (cloud);
+
+\end{tikzpicture}

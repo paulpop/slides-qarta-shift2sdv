@@ -1,0 +1,32 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  task/.style={draw=qDarkGray, ellipse, minimum width=20mm,
+    minimum height=9mm, align=center, fill=qLightestGray},
+  safety/.style={task, draw=qDarkBlue, fill=qLightestBlue, very thick},
+  ai/.style={task, draw=qDarkRed, fill=qYellow, very thick},
+  edge/.style={-Latex, thick},
+  chainA/.style={edge, draw=qDarkGray},
+  chainB/.style={edge, draw=qDarkGray, dashed}
+]
+\node[safety] (cap) at (0,0) {$\tau_{\mathrm{cap}}$\\capture};
+\node[ai] (det) at (3.0,0.75) {$\tau_{\mathrm{det}}$\\object AI};
+\node[ai] (ctx) at (3.0,-0.75) {$\tau_{\mathrm{ctx}}$\\context AI};
+\node[safety] (ctrl) at (6.0,0) {$\tau_{\mathrm{ctrl}}$\\control};
+
+\draw[chainA] (cap) -- node[above left] {\scriptsize frames} (det);
+\draw[chainA] (det) -- node[above right] {\scriptsize objects} (ctrl);
+\draw[chainB] (cap) -- node[below left] {\scriptsize frames} (ctx);
+\draw[chainB] (ctx) -- node[below right] {\scriptsize context} (ctrl);
+
+\node[draw=qDarkGray, rounded corners=2pt, align=center, fill=white,
+      below=8mm of cap, minimum width=22mm] (detchain)
+      {$\lambda_{\mathrm{det}}$\\$D^\eet=100$ ms};
+\node[draw=qDarkGray, rounded corners=2pt, align=center, fill=white,
+      below=8mm of ctrl, minimum width=22mm] (ctxchain)
+      {$\lambda_{\mathrm{ctx}}$\\$D^\eet=70$ ms};
+
+\begin{scope}[on background layer]
+\node[draw=qDarkRed, rounded corners=3pt, dashed, inner sep=4pt,
+      fit=(det)(ctx), label={[qDarkRed]above:offloadable AI tasks}] {};
+\end{scope}
+\end{tikzpicture}

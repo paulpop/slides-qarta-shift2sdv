@@ -1,0 +1,46 @@
+\begin{tikzpicture}[
+  x=0.092cm,
+  y=0.72cm,
+  font=\scriptsize,
+  seg/.style={draw=qDarkGray, line width=0.35pt},
+  label/.style={anchor=east, align=right, text=qDarkGray}
+]
+\path[use as bounding box] (-14,-0.75) rectangle (112,3.25);
+
+\node[anchor=west, font=\bfseries\scriptsize, overlay] at (0,3.0)
+  {GBQ under cell-edge MEC QoS: quality loss 4\%, one chain fails};
+
+\node[label] at (-2,2.15) {$\lambda_{\mathrm{det}}$\\$82/100$ ms};
+\draw[seg, fill=qLightestBlue] (0,2.0) rectangle (9,2.35)
+  node[pos=.5] {$R_{\mathrm{cap}}$};
+\draw[seg, fill=qLightestGray] (9,2.0) rectangle (69,2.35)
+  node[pos=.5] {cloud comm. 60};
+\draw[seg, fill=qLightestPurple] (69,2.0) rectangle (73,2.35);
+\node[above, text=qDarkGray, font=\tiny] at (71,2.32) {$R_{\mathrm{det}}$};
+\draw[seg, fill=qLightestBlue] (73,2.0) rectangle (82,2.35);
+\node[above, text=qDarkGray, font=\tiny] at (77.5,2.32) {$R_{\mathrm{ctrl}}$};
+\draw[qDarkGreen, thick] (100,1.85) -- (100,2.5)
+  node[midway, right, text=qDarkGreen] {$100$};
+
+\node[label] at (-2,0.95) {$\lambda_{\mathrm{ctx}}$\\$84/70$ ms};
+\draw[seg, fill=qLightestBlue] (0,0.8) rectangle (9,1.15)
+  node[pos=.5] {$R_{\mathrm{cap}}$};
+\draw[seg, fill=qLightestGray] (9,0.8) rectangle (69,1.15)
+  node[pos=.5] {MEC comm. 60};
+\draw[seg, fill=qLightGreen!35] (69,0.8) rectangle (75,1.15);
+\node[above, text=qDarkGray, font=\tiny] at (72,1.12) {$R_{\mathrm{ctx}}$};
+\draw[seg, fill=qLightestBlue] (75,0.8) rectangle (84,1.15);
+\node[above, text=qDarkGray, font=\tiny] at (79.5,1.12) {$R_{\mathrm{ctrl}}$};
+\draw[fill=qLightRed, draw=none, opacity=0.42] (70,0.8) rectangle (84,1.15);
+\draw[qRed, very thick] (70,0.65) -- (70,1.32)
+  node[midway, left, text=qRed] {$70$};
+\draw[qRed, thick, -Latex] (72,0.55) -- (83,0.55)
+  node[midway, below, text=qRed] {deadline miss};
+
+\draw[thin, qLightGray] (0,0.35) -- (100,0.35);
+\foreach \x in {0,50,70,100} {
+  \draw[thin, qLightGray] (\x,0.28) -- (\x,0.42);
+  \node[below, text=qGray] at (\x,0.28) {\x};
+}
+\node[anchor=west, text=qGray] at (103,0.35) {ms};
+\end{tikzpicture}
